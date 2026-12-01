@@ -40,7 +40,7 @@ Home/
   Resources/            Recursos propios de Inicio
   Sources/Presentation/
     Views/HomeView.swift
-    ViewModels/HomeViewModel.swift
+    Views/HomeViewModel.swift
   Tests/                Pruebas de Inicio
 Practice/
   Resources/            Recursos del flujo de práctica

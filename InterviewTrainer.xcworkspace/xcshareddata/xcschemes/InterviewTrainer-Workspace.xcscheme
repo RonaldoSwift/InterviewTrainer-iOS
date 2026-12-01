@@ -14,6 +14,34 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
+               BlueprintIdentifier = "D433620CDF006CC69D59268B"
+               BuildableName = "Configuration.framework"
+               BlueprintName = "Configuration"
+               ReferencedContainer = "container:InterviewTrainer.xcodeproj">
+            </BuildableReference>
+         </BuildActionEntry>
+         <BuildActionEntry
+            buildForTesting = "YES"
+            buildForRunning = "YES"
+            buildForProfiling = "YES"
+            buildForArchiving = "YES"
+            buildForAnalyzing = "YES">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "B3297373D16E7B748A23B90F"
+               BuildableName = "Exam.framework"
+               BlueprintName = "Exam"
+               ReferencedContainer = "container:InterviewTrainer.xcodeproj">
+            </BuildableReference>
+         </BuildActionEntry>
+         <BuildActionEntry
+            buildForTesting = "YES"
+            buildForRunning = "YES"
+            buildForProfiling = "YES"
+            buildForArchiving = "YES"
+            buildForAnalyzing = "YES">
+            <BuildableReference
+               BuildableIdentifier = "primary"
                BlueprintIdentifier = "D2D993E70B631098535C1C9B"
                BuildableName = "Home.framework"
                BlueprintName = "Home"
@@ -90,6 +118,20 @@
                ReferencedContainer = "container:InterviewTrainer.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
+         <BuildActionEntry
+            buildForTesting = "YES"
+            buildForRunning = "YES"
+            buildForProfiling = "YES"
+            buildForArchiving = "YES"
+            buildForAnalyzing = "YES">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "82C035DF6C847941DBB9E7B8"
+               BuildableName = "Results.framework"
+               BlueprintName = "Results"
+               ReferencedContainer = "container:InterviewTrainer.xcodeproj">
+            </BuildableReference>
+         </BuildActionEntry>
       </BuildActionEntries>
    </BuildAction>
    <TestAction
@@ -146,9 +188,9 @@
       <MacroExpansion>
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "D2D993E70B631098535C1C9B"
-            BuildableName = "Home.framework"
-            BlueprintName = "Home"
+            BlueprintIdentifier = "D433620CDF006CC69D59268B"
+            BuildableName = "Configuration.framework"
+            BlueprintName = "Configuration"
             ReferencedContainer = "container:InterviewTrainer.xcodeproj">
          </BuildableReference>
       </MacroExpansion>
@@ -162,9 +204,9 @@
       <MacroExpansion>
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "D2D993E70B631098535C1C9B"
-            BuildableName = "Home.framework"
-            BlueprintName = "Home"
+            BlueprintIdentifier = "D433620CDF006CC69D59268B"
+            BuildableName = "Configuration.framework"
+            BlueprintName = "Configuration"
             ReferencedContainer = "container:InterviewTrainer.xcodeproj">
          </BuildableReference>
       </MacroExpansion>

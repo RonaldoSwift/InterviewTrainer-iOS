@@ -1,9 +1,14 @@
+import Practice
 import SwiftUI
 
-struct ConfigurationView: View {
-    @ObservedObject var viewModel: PracticeViewModel
+public struct ConfigurationView: View {
+    @ObservedObject private var viewModel: PracticeViewModel
 
-    var body: some View {
+    public init(viewModel: PracticeViewModel) {
+        _viewModel = ObservedObject(wrappedValue: viewModel)
+    }
+
+    public var body: some View {
         Form {
             Section("Configuración del examen") {
                 TextField("Tema", text: $viewModel.topic)

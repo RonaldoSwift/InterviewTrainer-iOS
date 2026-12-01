@@ -1,9 +1,14 @@
+import Practice
 import SwiftUI
 
-struct ResultsView: View {
-    @ObservedObject var viewModel: PracticeViewModel
+public struct ResultsView: View {
+    @ObservedObject private var viewModel: PracticeViewModel
 
-    var body: some View {
+    public init(viewModel: PracticeViewModel) {
+        _viewModel = ObservedObject(wrappedValue: viewModel)
+    }
+
+    public var body: some View {
         Group {
             if let exam = viewModel.exam, let result = viewModel.examResult {
                 ScrollView {

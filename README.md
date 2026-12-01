@@ -32,17 +32,49 @@ Para ejecutar las pruebas, selecciona el esquema `InterviewTrainer`, `Home` o `P
 ## Estructura del proyecto
 
 ```text
-InterviewTrainer/       Aplicación iOS y punto de entrada
-InterviewTrainerTests/  Pruebas de integración de la aplicación
-Home/                   Pantalla de inicio y sus pruebas
-Practice/
+InterviewTrainer/
   Sources/
-    Data/               DTOs y servicio HTTP
-    Domain/             Modelos y tipos del dominio
-    Presentation/       Configuración, examen y resultados
-  Tests/                Pruebas de API, modelos y flujo de práctica
+    App/                Inicio y composición de los targets de pantalla
+InterviewTrainerTests/  Pruebas de integración de la aplicación
+Home/
+  Resources/            Recursos propios de Inicio
+  Sources/Presentation/
+    Views/HomeView.swift
+    ViewModels/HomeViewModel.swift
+  Tests/                Pruebas de Inicio
+Practice/
+  Resources/            Recursos del flujo de práctica
+  Sources/
+    Data/
+      DTOs/             Modelos de entrada y salida del backend
+      Repositories/     Adaptación de respuestas de datos al dominio
+      Services/         Comunicación HTTP y configuración de API
+    DI/                 Composición del servicio, repositorio y ViewModel
+    Domain/
+      Enums/            Tipos propios del dominio
+      Models/           Examen, pregunta, respuesta y resultado
+      Repository/       Contrato que consume la presentación
+    Presentation/
+      Practice/         PracticeView y coordinación del flujo
+  Tests/                Pruebas de API, dominio y flujo de práctica
+Configuration/
+  Resources/            Recursos propios de Configuración
+  Sources/Presentation/ Pantalla para elegir tema, dificultad e idioma
+Exam/
+  Resources/            Recursos propios de la pantalla Examen
+  Sources/Presentation/ Pantalla de preguntas y selección de respuestas
+Results/
+  Resources/            Recursos propios de la pantalla Resultados
+  Sources/Presentation/ Pantalla final con puntuación y explicaciones
 Project.swift           Definición de targets y dependencias con Tuist
 Tuist.swift             Configuración de Tuist
 ```
 
-La aplicación se organiza en módulos: `InterviewTrainer` integra las funcionalidades, mientras que `Home` y `Practice` separan las pantallas y su lógica. El módulo `Practice` divide su código en capas de datos, dominio y presentación.
+## Recorrido de las pantallas
+
+1. `InterviewTrainer/Sources/App/AppRootView.swift` presenta Inicio y conecta los targets de pantalla.
+2. `ConfigurationView` configura el tema, la dificultad y el idioma.
+3. Al generar el examen, pasa al target `Exam`, que muestra las preguntas y permite avanzar o retroceder.
+4. Al finalizar, pasa al target `Results`, que muestra la puntuación y la explicación por pregunta.
+
+Cada pantalla tiene su propio target: `Practice`, `Configuration`, `Exam` y `Results`. `PracticeView` coordina el estado del flujo y recibe las demás vistas desde la app; así no se crean dependencias circulares. Los targets de pantalla reutilizan los modelos y servicios compartidos de `Practice`, evitando duplicar datos o llamadas HTTP. `Practice` conserva las capas completas: la presentación depende del contrato `ExamRepository`; `DefaultExamRepository` conecta ese contrato con `ExamAPIService`, y `PracticeAssembly` reúne las dependencias.

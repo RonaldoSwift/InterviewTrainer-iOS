@@ -3,30 +3,30 @@ import Foundation
 
 @MainActor
 public final class PracticeViewModel: ObservableObject {
-    enum Screen: Equatable {
+    public enum Screen: Equatable {
         case configuration
         case exam
         case results
     }
 
-    @Published var topic = ""
-    @Published var difficulty = "intermediate"
-    @Published var languageCode = "es"
-    @Published private(set) var screen = Screen.configuration
-    @Published private(set) var exam: Exam?
-    @Published private(set) var examResult: ExamResult?
-    @Published private(set) var currentQuestionIndex = 0
-    @Published private(set) var selectedOptionIDs: [String: String] = [:]
-    @Published private(set) var isLoading = false
-    @Published var errorMessage: String?
+    @Published public var topic = ""
+    @Published public var difficulty = "intermediate"
+    @Published public var languageCode = "es"
+    @Published public private(set) var screen = Screen.configuration
+    @Published public private(set) var exam: Exam?
+    @Published public private(set) var examResult: ExamResult?
+    @Published public private(set) var currentQuestionIndex = 0
+    @Published public private(set) var selectedOptionIDs: [String: String] = [:]
+    @Published public private(set) var isLoading = false
+    @Published public var errorMessage: String?
 
-    private let apiService: ExamAPIService
+    private let repository: ExamRepository
 
-    var canGenerate: Bool {
+    public var canGenerate: Bool {
         !topic.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && !isLoading
     }
 
-    var currentQuestion: Question? {
+    public var currentQuestion: Question? {
         guard
             let exam,
             exam.questions.indices.contains(currentQuestionIndex)
@@ -37,7 +37,7 @@ public final class PracticeViewModel: ObservableObject {
         return exam.questions[currentQuestionIndex]
     }
 
-    var isLastQuestion: Bool {
+    public var isLastQuestion: Bool {
         guard let exam else {
             return false
         }
@@ -45,7 +45,7 @@ public final class PracticeViewModel: ObservableObject {
         return currentQuestionIndex == exam.questions.count - 1
     }
 
-    var canSubmit: Bool {
+    public var canSubmit: Bool {
         guard let exam, !exam.questions.isEmpty, !isLoading else {
             return false
         }
@@ -54,14 +54,14 @@ public final class PracticeViewModel: ObservableObject {
     }
 
     public init() {
-        apiService = ExamAPIService()
+        repository = PracticeAssembly.makeRepository()
     }
 
-    init(apiService: ExamAPIService) {
-        self.apiService = apiService
+    public init(repository: ExamRepository) {
+        self.repository = repository
     }
 
-    func generateExam() async {
+    public func generateExam() async {
         guard canGenerate else {
             return
         }
@@ -71,7 +71,7 @@ public final class PracticeViewModel: ObservableObject {
         defer { isLoading = false }
 
         do {
-            let generatedExam = try await apiService.generateExam(
+            let generatedExam = try await repository.generateExam(
                 topic: topic.trimmingCharacters(in: .whitespacesAndNewlines),
                 difficulty: difficulty,
                 language: languageCode
@@ -86,7 +86,7 @@ public final class PracticeViewModel: ObservableObject {
         }
     }
 
-    func selectOption(_ optionID: String) {
+    public func selectOption(_ optionID: String) {
         guard
             let question = currentQuestion,
             question.options.contains(where: { $0.id == optionID })
@@ -97,11 +97,11 @@ public final class PracticeViewModel: ObservableObject {
         selectedOptionIDs[question.id] = optionID
     }
 
-    func selectedOptionID(for questionID: String) -> String? {
+    public func selectedOptionID(for questionID: String) -> String? {
         selectedOptionIDs[questionID]
     }
 
-    func previousQuestion() {
+    public func previousQuestion() {
         guard currentQuestionIndex > 0 else {
             return
         }
@@ -109,7 +109,7 @@ public final class PracticeViewModel: ObservableObject {
         currentQuestionIndex -= 1
     }
 
-    func nextQuestion() {
+    public func nextQuestion() {
         guard
             let exam,
             currentQuestionIndex < exam.questions.count - 1
@@ -120,7 +120,7 @@ public final class PracticeViewModel: ObservableObject {
         currentQuestionIndex += 1
     }
 
-    func submitExam() async {
+    public func submitExam() async {
         guard let exam, canSubmit else {
             errorMessage = "Responde todas las preguntas antes de finalizar el examen."
             return
@@ -142,15 +142,15 @@ public final class PracticeViewModel: ObservableObject {
         defer { isLoading = false }
 
         do {
-            try await apiService.submitExam(examID: exam.id, answers: answers)
-            examResult = try await apiService.fetchExamResult(examID: exam.id)
+            try await repository.submitExam(examID: exam.id, answers: answers)
+            examResult = try await repository.fetchExamResult(examID: exam.id)
             screen = .results
         } catch {
             errorMessage = error.localizedDescription
         }
     }
 
-    func clearError() {
+    public func clearError() {
         errorMessage = nil
     }
 }

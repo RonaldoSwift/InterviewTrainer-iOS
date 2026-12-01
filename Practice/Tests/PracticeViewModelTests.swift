@@ -13,7 +13,9 @@ final class PracticeViewModelTests: XCTestCase {
         MockURLProtocol.requestHandler = { request in
             try MockURLProtocol.response(for: request, json: Self.generatedExamJSON)
         }
-        let viewModel = PracticeViewModel(apiService: service)
+        let viewModel = PracticeViewModel(
+            repository: DefaultExamRepository(apiService: service)
+        )
         viewModel.topic = "Swift"
 
         await viewModel.generateExam()
@@ -81,7 +83,9 @@ final class PracticeViewModelTests: XCTestCase {
                 throw URLError(.badURL)
             }
         }
-        let viewModel = PracticeViewModel(apiService: service)
+        let viewModel = PracticeViewModel(
+            repository: DefaultExamRepository(apiService: service)
+        )
         viewModel.topic = "Swift"
         await viewModel.generateExam()
         viewModel.selectOption("a")
@@ -118,7 +122,9 @@ final class PracticeViewModelTests: XCTestCase {
                 json: #"{"code":"invalid_input","message":"El idioma no es válido."}"#
             )
         }
-        let viewModel = PracticeViewModel(apiService: service)
+        let viewModel = PracticeViewModel(
+            repository: DefaultExamRepository(apiService: service)
+        )
         viewModel.topic = "Swift"
 
         await viewModel.generateExam()

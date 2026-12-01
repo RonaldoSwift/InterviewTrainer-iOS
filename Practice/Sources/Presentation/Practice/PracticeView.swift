@@ -1,19 +1,30 @@
 import SwiftUI
 
-public struct PracticeView: View {
+public struct PracticeView<ConfigurationContent: View, ExamContent: View, ResultsContent: View>: View {
     @StateObject private var viewModel = PracticeViewModel()
+    private let configurationContent: (PracticeViewModel) -> ConfigurationContent
+    private let examContent: (PracticeViewModel) -> ExamContent
+    private let resultsContent: (PracticeViewModel) -> ResultsContent
 
-    public init() {}
+    public init(
+        @ViewBuilder configuration: @escaping (PracticeViewModel) -> ConfigurationContent,
+        @ViewBuilder exam: @escaping (PracticeViewModel) -> ExamContent,
+        @ViewBuilder results: @escaping (PracticeViewModel) -> ResultsContent
+    ) {
+        configurationContent = configuration
+        examContent = exam
+        resultsContent = results
+    }
 
     public var body: some View {
         Group {
             switch viewModel.screen {
             case .configuration:
-                ConfigurationView(viewModel: viewModel)
+                configurationContent(viewModel)
             case .exam:
-                ExamView(viewModel: viewModel)
+                examContent(viewModel)
             case .results:
-                ResultsView(viewModel: viewModel)
+                resultsContent(viewModel)
             }
         }
         .navigationTitle(navigationTitle)

@@ -1,27 +1,27 @@
+import Ajustes
 import Configuration
 import Exam
 import Home
-import Practice
 import Results
 import SwiftUI
 
 struct AppRootView: View {
-    @State private var isPracticePresented = false
+    @State private var isAjustesPresented = false
 
     var body: some View {
         NavigationView {
             ZStack {
                 HomeView {
-                    isPracticePresented = true
+                    isAjustesPresented = true
                 }
 
                 NavigationLink(
-                    destination: PracticeView(
-                        configuration: { ConfigurationView(viewModel: $0) },
+                    destination: AjustesView(
+                        settings: { AjustesSettingsView(viewModel: $0) },
                         exam: { ExamView(viewModel: $0) },
                         results: { ResultsView(viewModel: $0) }
                     ),
-                    isActive: $isPracticePresented
+                    isActive: $isAjustesPresented
                 ) {
                     EmptyView()
                 }

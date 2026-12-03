@@ -14,9 +14,9 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "8E8C8E87C7810FEDD9495AD0"
-               BuildableName = "Practice.framework"
-               BlueprintName = "Practice"
+               BlueprintIdentifier = "794BFF6BF03FE9D9146653F5"
+               BuildableName = "Ajustes.framework"
+               BlueprintName = "Ajustes"
                ReferencedContainer = "container:InterviewTrainer.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
@@ -33,9 +33,9 @@
             parallelizable = "NO">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "57294979DEA9ACD7F4C7D88F"
-               BuildableName = "PracticeTests.xctest"
-               BlueprintName = "PracticeTests"
+               BlueprintIdentifier = "88D9F1C3FF3C3E96648196C3"
+               BuildableName = "AjustesTests.xctest"
+               BlueprintName = "AjustesTests"
                ReferencedContainer = "container:InterviewTrainer.xcodeproj">
             </BuildableReference>
          </TestableReference>
@@ -54,9 +54,9 @@
       <MacroExpansion>
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "8E8C8E87C7810FEDD9495AD0"
-            BuildableName = "Practice.framework"
-            BlueprintName = "Practice"
+            BlueprintIdentifier = "794BFF6BF03FE9D9146653F5"
+            BuildableName = "Ajustes.framework"
+            BlueprintName = "Ajustes"
             ReferencedContainer = "container:InterviewTrainer.xcodeproj">
          </BuildableReference>
       </MacroExpansion>
@@ -70,9 +70,9 @@
       <MacroExpansion>
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "8E8C8E87C7810FEDD9495AD0"
-            BuildableName = "Practice.framework"
-            BlueprintName = "Practice"
+            BlueprintIdentifier = "794BFF6BF03FE9D9146653F5"
+            BuildableName = "Ajustes.framework"
+            BlueprintName = "Ajustes"
             ReferencedContainer = "container:InterviewTrainer.xcodeproj">
          </BuildableReference>
       </MacroExpansion>

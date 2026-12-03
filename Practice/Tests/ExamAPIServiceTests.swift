@@ -1,6 +1,6 @@
 import Foundation
 import XCTest
-@testable import Practice
+@testable import Ajustes
 
 final class ExamAPIServiceTests: XCTestCase {
     func testCheckHealthUsesHealthEndpoint() async throws {

@@ -1,5 +1,5 @@
 import XCTest
-@testable import Practice
+@testable import Ajustes
 
 final class PracticeDomainTests: XCTestCase {
     func testAnswerOptionConstructionAndEquality() {

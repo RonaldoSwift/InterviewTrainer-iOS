@@ -2,14 +2,14 @@ import Combine
 import Foundation
 
 @MainActor
-public final class PracticeViewModel: ObservableObject {
+public final class AjustesViewModel: ObservableObject {
     public enum Screen: Equatable {
         case configuration
         case exam
         case results
     }
 
-    @Published public var topic = ""
+    @Published public var topic = "Swift"
     @Published public var difficulty = "intermediate"
     @Published public var languageCode = "es"
     @Published public private(set) var screen = Screen.configuration
@@ -54,7 +54,7 @@ public final class PracticeViewModel: ObservableObject {
     }
 
     public init() {
-        repository = PracticeAssembly.makeRepository()
+        repository = AjustesAssembly.makeRepository()
     }
 
     public init(repository: ExamRepository) {

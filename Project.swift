@@ -22,7 +22,7 @@ let project = Project(
             resources: ["InterviewTrainer/Resources/**"],
             dependencies: [
                 .target(name: "Home"),
-                .target(name: "Practice"),
+                .target(name: "Ajustes"),
                 .target(name: "Configuration"),
                 .target(name: "Exam"),
                 .target(name: "Results"),
@@ -50,24 +50,24 @@ let project = Project(
             ]
         ),
         .target(
-            name: "Practice",
+            name: "Ajustes",
             destinations: .iOS,
             product: .framework,
-            bundleId: "com.ronaldoswift.interviewtrainer.practice",
+            bundleId: "com.ronaldoswift.interviewtrainer.ajustes",
             deploymentTargets: .iOS("15.0"),
             sources: ["Practice/Sources/**/*.swift"],
             resources: ["Practice/Resources/**"],
             dependencies: []
         ),
         .target(
-            name: "PracticeTests",
+            name: "AjustesTests",
             destinations: .iOS,
             product: .unitTests,
-            bundleId: "com.ronaldoswift.interviewtrainer.practicetests",
+            bundleId: "com.ronaldoswift.interviewtrainer.ajustestests",
             deploymentTargets: .iOS("15.0"),
             sources: ["Practice/Tests/**"],
             dependencies: [
-                .target(name: "Practice"),
+                .target(name: "Ajustes"),
             ]
         ),
         .target(
@@ -79,7 +79,8 @@ let project = Project(
             sources: ["Configuration/Sources/**/*.swift"],
             resources: ["Configuration/Resources/**"],
             dependencies: [
-                .target(name: "Practice"),
+                .target(name: "Ajustes"),
+                .target(name: "Home"),
             ]
         ),
         .target(
@@ -91,7 +92,7 @@ let project = Project(
             sources: ["Exam/Sources/**/*.swift"],
             resources: ["Exam/Resources/**"],
             dependencies: [
-                .target(name: "Practice"),
+                .target(name: "Ajustes"),
             ]
         ),
         .target(
@@ -103,7 +104,7 @@ let project = Project(
             sources: ["Results/Sources/**/*.swift"],
             resources: ["Results/Resources/**"],
             dependencies: [
-                .target(name: "Practice"),
+                .target(name: "Ajustes"),
             ]
         ),
         .target(

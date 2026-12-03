@@ -27,7 +27,7 @@ Aplicación para iOS orientada a practicar y prepararse para entrevistas. Permit
 
 La aplicación espera que el backend esté disponible en `http://127.0.0.1:8000`. La URL base se configura en `Practice/Sources/Data/Services/APIConfiguration.swift`; actualízala si tu backend utiliza otra dirección. El backend no está incluido en este repositorio.
 
-Para ejecutar las pruebas, selecciona el esquema `InterviewTrainer`, `Home` o `Practice` en Xcode y usa **Product > Test**.
+Para ejecutar las pruebas, selecciona el esquema `InterviewTrainer`, `Home` o `Ajustes` en Xcode y usa **Product > Test**.
 
 ## Estructura del proyecto
 
@@ -55,7 +55,7 @@ Practice/
       Models/           Examen, pregunta, respuesta y resultado
       Repository/       Contrato que consume la presentación
     Presentation/
-      Practice/         PracticeView y coordinación del flujo
+      Ajustes/          AjustesView, AjustesViewModel y coordinación del flujo
   Tests/                Pruebas de API, dominio y flujo de práctica
 Configuration/
   Resources/            Recursos propios de Configuración
@@ -73,8 +73,8 @@ Tuist.swift             Configuración de Tuist
 ## Recorrido de las pantallas
 
 1. `InterviewTrainer/Sources/App/AppRootView.swift` presenta Inicio y conecta los targets de pantalla.
-2. `ConfigurationView` configura el tema, la dificultad y el idioma.
+2. `AjustesSettingsView` configura el tema, la dificultad y el idioma.
 3. Al generar el examen, pasa al target `Exam`, que muestra las preguntas y permite avanzar o retroceder.
 4. Al finalizar, pasa al target `Results`, que muestra la puntuación y la explicación por pregunta.
 
-Cada pantalla tiene su propio target: `Practice`, `Configuration`, `Exam` y `Results`. `PracticeView` coordina el estado del flujo y recibe las demás vistas desde la app; así no se crean dependencias circulares. Los targets de pantalla reutilizan los modelos y servicios compartidos de `Practice`, evitando duplicar datos o llamadas HTTP. `Practice` conserva las capas completas: la presentación depende del contrato `ExamRepository`; `DefaultExamRepository` conecta ese contrato con `ExamAPIService`, y `PracticeAssembly` reúne las dependencias.
+Cada pantalla tiene su propio target: `Ajustes`, `Configuration`, `Exam` y `Results`. `AjustesView` coordina el estado del flujo y recibe las demás vistas desde la app; así no se crean dependencias circulares. Los targets de pantalla reutilizan los modelos y servicios compartidos de `Ajustes`, evitando duplicar datos o llamadas HTTP. `Ajustes` conserva las capas completas: la presentación depende del contrato `ExamRepository`; `DefaultExamRepository` conecta ese contrato con `ExamAPIService`, y `AjustesAssembly` reúne las dependencias.

@@ -1,9 +1,18 @@
 import Foundation
 import XCTest
-@testable import Practice
+@testable import Ajustes
 
 @MainActor
-final class PracticeViewModelTests: XCTestCase {
+final class AjustesViewModelTests: XCTestCase {
+    func testInitialSettingsMatchTheDesignDefaults() {
+        let viewModel = AjustesViewModel()
+
+        XCTAssertEqual(viewModel.topic, "Swift")
+        XCTAssertEqual(viewModel.difficulty, "intermediate")
+        XCTAssertEqual(viewModel.languageCode, "es")
+        XCTAssertTrue(viewModel.canGenerate)
+    }
+
     func testGenerationAndAnswerSelectionFlow() async throws {
         let (service, session) = makeService()
         defer {
@@ -13,7 +22,7 @@ final class PracticeViewModelTests: XCTestCase {
         MockURLProtocol.requestHandler = { request in
             try MockURLProtocol.response(for: request, json: Self.generatedExamJSON)
         }
-        let viewModel = PracticeViewModel(
+        let viewModel = AjustesViewModel(
             repository: DefaultExamRepository(apiService: service)
         )
         viewModel.topic = "Swift"
@@ -83,7 +92,7 @@ final class PracticeViewModelTests: XCTestCase {
                 throw URLError(.badURL)
             }
         }
-        let viewModel = PracticeViewModel(
+        let viewModel = AjustesViewModel(
             repository: DefaultExamRepository(apiService: service)
         )
         viewModel.topic = "Swift"
@@ -122,7 +131,7 @@ final class PracticeViewModelTests: XCTestCase {
                 json: #"{"code":"invalid_input","message":"El idioma no es válido."}"#
             )
         }
-        let viewModel = PracticeViewModel(
+        let viewModel = AjustesViewModel(
             repository: DefaultExamRepository(apiService: service)
         )
         viewModel.topic = "Swift"

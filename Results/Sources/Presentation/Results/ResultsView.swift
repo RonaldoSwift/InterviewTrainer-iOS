@@ -1,10 +1,10 @@
-import Practice
+import Ajustes
 import SwiftUI
 
 public struct ResultsView: View {
-    @ObservedObject private var viewModel: PracticeViewModel
+    @ObservedObject private var viewModel: AjustesViewModel
 
-    public init(viewModel: PracticeViewModel) {
+    public init(viewModel: AjustesViewModel) {
         _viewModel = ObservedObject(wrappedValue: viewModel)
     }
 

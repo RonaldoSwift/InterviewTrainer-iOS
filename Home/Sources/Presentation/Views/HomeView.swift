@@ -13,7 +13,7 @@ public struct HomeView: View {
                 .ignoresSafeArea()
 
             VStack(spacing: 0) {
-                appIcon
+                InterviewTrainerIcon()
                     .padding(.top, 28)
 
                 Text(HomeStrings.Home.brand)
@@ -65,26 +65,4 @@ public struct HomeView: View {
         .navigationBarTitleDisplayMode(.inline)
     }
 
-    private var appIcon: some View {
-        ZStack {
-            RoundedRectangle(cornerRadius: 14)
-                .fill(.white)
-                .shadow(color: .black.opacity(0.12), radius: 8, x: 0, y: 4)
-
-            RoundedRectangle(cornerRadius: 12)
-                .fill(Color(red: 0.97, green: 0.98, blue: 1.0))
-                .frame(width: 72, height: 72)
-
-            Image(systemName: "bubble.left")
-                .font(.system(size: 43, weight: .medium))
-                .foregroundStyle(Color(red: 0.10, green: 0.56, blue: 0.91))
-                .overlay {
-                    Image(systemName: "chevron.left.forwardslash.chevron.right")
-                        .font(.system(size: 16, weight: .bold))
-                        .foregroundStyle(Color(red: 0.10, green: 0.56, blue: 0.91))
-                }
-        }
-        .frame(width: 96, height: 96)
-        .accessibilityHidden(true)
-    }
 }

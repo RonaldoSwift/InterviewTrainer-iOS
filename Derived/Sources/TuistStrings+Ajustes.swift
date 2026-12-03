@@ -24,7 +24,7 @@ public enum AjustesStrings: Sendable {
   }
 
   public enum Exam: Sendable {
-    /// Practice
+    /// Exam in progress
     public static let title = AjustesStrings.tr("Localizable", "exam.title")
   }
 

@@ -160,6 +160,20 @@
                ReferencedContainer = "container:InterviewTrainer.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
+         <BuildActionEntry
+            buildForTesting = "YES"
+            buildForRunning = "YES"
+            buildForProfiling = "YES"
+            buildForArchiving = "YES"
+            buildForAnalyzing = "YES">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "63915D432EB57CD7B20DF0C0"
+               BuildableName = "RevisionRespuestas.framework"
+               BlueprintName = "RevisionRespuestas"
+               ReferencedContainer = "container:InterviewTrainer.xcodeproj">
+            </BuildableReference>
+         </BuildActionEntry>
       </BuildActionEntries>
    </BuildAction>
    <TestAction

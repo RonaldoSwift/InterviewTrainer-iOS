@@ -1,3 +1,4 @@
+import RevisionRespuestas
 import SwiftUI
 
 public struct ResumenView: View {
@@ -232,11 +233,14 @@ public struct ResumenView: View {
 
     private var actions: some View {
         VStack(spacing: 10) {
-            actionButton(
-                title: ResumenStrings.Resumen.reviewAnswers,
-                symbol: "arrow.right",
-                isPrimary: true
-            )
+            NavigationLink(destination: RevisionRespuestasView()) {
+                actionButtonLabel(
+                    title: ResumenStrings.Resumen.reviewAnswers,
+                    symbol: "arrow.right",
+                    isPrimary: true
+                )
+            }
+            .buttonStyle(.plain)
             actionButton(
                 title: ResumenStrings.Resumen.repeatPractice,
                 symbol: "arrow.counterclockwise",
@@ -331,27 +335,35 @@ public struct ResumenView: View {
         isPrimary: Bool
     ) -> some View {
         Button(action: {}) {
-            HStack(spacing: 9) {
-                if !isPrimary {
-                    Image(systemName: symbol)
-                        .font(.system(size: 14, weight: .semibold))
-                }
-                Text(title)
-                    .font(.system(size: 14, weight: .bold))
-                if isPrimary {
-                    Image(systemName: symbol)
-                        .font(.system(size: 14, weight: .semibold))
-                }
-            }
-            .foregroundColor(isPrimary ? .white : ResumenPalette.blue)
-            .frame(maxWidth: .infinity)
-            .frame(height: 48)
-            .background(
-                isPrimary ? ResumenPalette.actionBlue : ResumenPalette.secondaryButton,
-                in: RoundedRectangle(cornerRadius: 12)
-            )
+            actionButtonLabel(title: title, symbol: symbol, isPrimary: isPrimary)
         }
         .buttonStyle(.plain)
+    }
+
+    private func actionButtonLabel(
+        title: String,
+        symbol: String,
+        isPrimary: Bool
+    ) -> some View {
+        HStack(spacing: 9) {
+            if !isPrimary {
+                Image(systemName: symbol)
+                    .font(.system(size: 14, weight: .semibold))
+            }
+            Text(title)
+                .font(.system(size: 14, weight: .bold))
+            if isPrimary {
+                Image(systemName: symbol)
+                    .font(.system(size: 14, weight: .semibold))
+            }
+        }
+        .foregroundColor(isPrimary ? .white : ResumenPalette.blue)
+        .frame(maxWidth: .infinity)
+        .frame(height: 48)
+        .background(
+            isPrimary ? ResumenPalette.actionBlue : ResumenPalette.secondaryButton,
+            in: RoundedRectangle(cornerRadius: 12)
+        )
     }
 }
 

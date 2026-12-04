@@ -70,6 +70,20 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
+               BlueprintIdentifier = "8ADF6B6A46C45E698468904A"
+               BuildableName = "Historial.framework"
+               BlueprintName = "Historial"
+               ReferencedContainer = "container:InterviewTrainer.xcodeproj">
+            </BuildableReference>
+         </BuildActionEntry>
+         <BuildActionEntry
+            buildForTesting = "YES"
+            buildForRunning = "YES"
+            buildForProfiling = "YES"
+            buildForArchiving = "YES"
+            buildForAnalyzing = "YES">
+            <BuildableReference
+               BuildableIdentifier = "primary"
                BlueprintIdentifier = "D2D993E70B631098535C1C9B"
                BuildableName = "Home.framework"
                BlueprintName = "Home"

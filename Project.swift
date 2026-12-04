@@ -27,6 +27,7 @@ let project = Project(
                 .target(name: "Exam"),
                 .target(name: "Results"),
                 .target(name: "Resumen"),
+                .target(name: "Historial"),
             ]
         ),
         .target(
@@ -107,6 +108,7 @@ let project = Project(
             dependencies: [
                 .target(name: "Ajustes"),
                 .target(name: "Resumen"),
+                .target(name: "Historial"),
             ]
         ),
         .target(
@@ -118,6 +120,18 @@ let project = Project(
             sources: ["Resumen/Sources/**/*.swift"],
             resources: ["Resumen/Resources/**"],
             dependencies: []
+        ),
+        .target(
+            name: "Historial",
+            destinations: .iOS,
+            product: .framework,
+            bundleId: "com.ronaldoswift.interviewtrainer.historial",
+            deploymentTargets: .iOS("15.0"),
+            sources: ["Historial/Sources/**/*.swift"],
+            resources: ["Historial/Resources/**"],
+            dependencies: [
+                .target(name: "Resumen"),
+            ]
         ),
         .target(
             name: "InterviewTrainerTests",

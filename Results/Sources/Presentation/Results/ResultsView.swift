@@ -1,11 +1,11 @@
 import Ajustes
+import Historial
 import Resumen
 import SwiftUI
 
 public struct ResultsView: View {
     @Environment(\.dismiss) private var dismiss
     @ObservedObject private var viewModel: AjustesViewModel
-    @State private var isHistoryAlertPresented = false
 
     public init(viewModel: AjustesViewModel) {
         _viewModel = ObservedObject(wrappedValue: viewModel)
@@ -52,27 +52,20 @@ public struct ResultsView: View {
                         }
                         .buttonStyle(.plain)
 
-                        actionButton(
-                            title: ResultsStrings.Results.history,
-                            symbol: "clock.arrow.circlepath",
-                            isPrimary: false
-                        ) {
-                            isHistoryAlertPresented = true
+                        NavigationLink(destination: HistorialView()) {
+                            actionButtonLabel(
+                                title: ResultsStrings.Results.history,
+                                symbol: "clock.arrow.circlepath",
+                                isPrimary: false
+                            )
                         }
+                        .buttonStyle(.plain)
                     }
                     .padding(.horizontal, 16)
                     .padding(.top, 16)
                     .padding(.bottom, 24)
                 }
                 .background(ResultsPalette.canvas.ignoresSafeArea())
-                .alert(
-                    ResultsStrings.Results.History.unavailableTitle,
-                    isPresented: $isHistoryAlertPresented
-                ) {
-                    Button(ResultsStrings.Results.History.close, role: .cancel) {}
-                } message: {
-                    Text(ResultsStrings.Results.History.unavailableMessage)
-                }
             } else {
                 Text(ResultsStrings.Results.missing)
                     .font(.system(size: 16, design: .serif))

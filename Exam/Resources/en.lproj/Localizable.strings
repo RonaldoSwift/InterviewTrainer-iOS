@@ -1,0 +1,9 @@
+"exam.inProgressTitle" = "Exam in progress";
+"exam.questionProgress" = "Question %1$d of %2$d";
+"exam.progressPercentage" = "%d%%";
+"exam.topicBadge" = "iOS & %@";
+"exam.previous" = "Previous";
+"exam.sendAnswer" = "Submit answer";
+"exam.finish" = "Finish exam";
+"exam.sending" = "Submitting answer…";
+"exam.finishHint" = "At question %d, this button will change to “Finish exam”";

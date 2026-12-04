@@ -22,10 +22,13 @@ let project = Project(
             resources: ["InterviewTrainer/Resources/**"],
             dependencies: [
                 .target(name: "Home"),
-                .target(name: "Practice"),
+                .target(name: "Ajustes"),
                 .target(name: "Configuration"),
                 .target(name: "Exam"),
                 .target(name: "Results"),
+                .target(name: "Resumen"),
+                .target(name: "Historial"),
+                .target(name: "RevisionRespuestas"),
             ]
         ),
         .target(
@@ -50,24 +53,24 @@ let project = Project(
             ]
         ),
         .target(
-            name: "Practice",
+            name: "Ajustes",
             destinations: .iOS,
             product: .framework,
-            bundleId: "com.ronaldoswift.interviewtrainer.practice",
+            bundleId: "com.ronaldoswift.interviewtrainer.ajustes",
             deploymentTargets: .iOS("15.0"),
             sources: ["Practice/Sources/**/*.swift"],
             resources: ["Practice/Resources/**"],
             dependencies: []
         ),
         .target(
-            name: "PracticeTests",
+            name: "AjustesTests",
             destinations: .iOS,
             product: .unitTests,
-            bundleId: "com.ronaldoswift.interviewtrainer.practicetests",
+            bundleId: "com.ronaldoswift.interviewtrainer.ajustestests",
             deploymentTargets: .iOS("15.0"),
             sources: ["Practice/Tests/**"],
             dependencies: [
-                .target(name: "Practice"),
+                .target(name: "Ajustes"),
             ]
         ),
         .target(
@@ -79,7 +82,8 @@ let project = Project(
             sources: ["Configuration/Sources/**/*.swift"],
             resources: ["Configuration/Resources/**"],
             dependencies: [
-                .target(name: "Practice"),
+                .target(name: "Ajustes"),
+                .target(name: "Home"),
             ]
         ),
         .target(
@@ -91,7 +95,7 @@ let project = Project(
             sources: ["Exam/Sources/**/*.swift"],
             resources: ["Exam/Resources/**"],
             dependencies: [
-                .target(name: "Practice"),
+                .target(name: "Ajustes"),
             ]
         ),
         .target(
@@ -103,8 +107,44 @@ let project = Project(
             sources: ["Results/Sources/**/*.swift"],
             resources: ["Results/Resources/**"],
             dependencies: [
-                .target(name: "Practice"),
+                .target(name: "Ajustes"),
+                .target(name: "Resumen"),
+                .target(name: "Historial"),
             ]
+        ),
+        .target(
+            name: "Resumen",
+            destinations: .iOS,
+            product: .framework,
+            bundleId: "com.ronaldoswift.interviewtrainer.resumen",
+            deploymentTargets: .iOS("15.0"),
+            sources: ["Resumen/Sources/**/*.swift"],
+            resources: ["Resumen/Resources/**"],
+            dependencies: [
+                .target(name: "RevisionRespuestas"),
+            ]
+        ),
+        .target(
+            name: "Historial",
+            destinations: .iOS,
+            product: .framework,
+            bundleId: "com.ronaldoswift.interviewtrainer.historial",
+            deploymentTargets: .iOS("15.0"),
+            sources: ["Historial/Sources/**/*.swift"],
+            resources: ["Historial/Resources/**"],
+            dependencies: [
+                .target(name: "Resumen"),
+            ]
+        ),
+        .target(
+            name: "RevisionRespuestas",
+            destinations: .iOS,
+            product: .framework,
+            bundleId: "com.ronaldoswift.interviewtrainer.revisionrespuestas",
+            deploymentTargets: .iOS("15.0"),
+            sources: ["RevisionRespuestas/Sources/**/*.swift"],
+            resources: ["RevisionRespuestas/Resources/**"],
+            dependencies: []
         ),
         .target(
             name: "InterviewTrainerTests",

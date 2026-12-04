@@ -1,6 +1,6 @@
 import Foundation
 import XCTest
-@testable import Practice
+@testable import Ajustes
 
 final class PracticeDTOTests: XCTestCase {
     func testCreateExamRequestEncodesUUIDAndBackendKeys() throws {

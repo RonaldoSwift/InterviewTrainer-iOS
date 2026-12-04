@@ -14,9 +14,9 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "8E8C8E87C7810FEDD9495AD0"
-               BuildableName = "Practice.framework"
-               BlueprintName = "Practice"
+               BlueprintIdentifier = "8ADF6B6A46C45E698468904A"
+               BuildableName = "Historial.framework"
+               BlueprintName = "Historial"
                ReferencedContainer = "container:InterviewTrainer.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
@@ -26,19 +26,9 @@
       buildConfiguration = "Debug"
       selectedDebuggerIdentifier = "Xcode.DebuggerFoundation.Debugger.LLDB"
       selectedLauncherIdentifier = "Xcode.DebuggerFoundation.Launcher.LLDB"
-      shouldUseLaunchSchemeArgsEnv = "YES">
+      shouldUseLaunchSchemeArgsEnv = "YES"
+      disableMainThreadChecker = "YES">
       <Testables>
-         <TestableReference
-            skipped = "NO"
-            parallelizable = "NO">
-            <BuildableReference
-               BuildableIdentifier = "primary"
-               BlueprintIdentifier = "57294979DEA9ACD7F4C7D88F"
-               BuildableName = "PracticeTests.xctest"
-               BlueprintName = "PracticeTests"
-               ReferencedContainer = "container:InterviewTrainer.xcodeproj">
-            </BuildableReference>
-         </TestableReference>
       </Testables>
    </TestAction>
    <LaunchAction
@@ -54,9 +44,9 @@
       <MacroExpansion>
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "8E8C8E87C7810FEDD9495AD0"
-            BuildableName = "Practice.framework"
-            BlueprintName = "Practice"
+            BlueprintIdentifier = "8ADF6B6A46C45E698468904A"
+            BuildableName = "Historial.framework"
+            BlueprintName = "Historial"
             ReferencedContainer = "container:InterviewTrainer.xcodeproj">
          </BuildableReference>
       </MacroExpansion>
@@ -70,9 +60,9 @@
       <MacroExpansion>
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "8E8C8E87C7810FEDD9495AD0"
-            BuildableName = "Practice.framework"
-            BlueprintName = "Practice"
+            BlueprintIdentifier = "8ADF6B6A46C45E698468904A"
+            BuildableName = "Historial.framework"
+            BlueprintName = "Historial"
             ReferencedContainer = "container:InterviewTrainer.xcodeproj">
          </BuildableReference>
       </MacroExpansion>

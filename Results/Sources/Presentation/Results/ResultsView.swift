@@ -1,10 +1,10 @@
 import Ajustes
+import Resumen
 import SwiftUI
 
 public struct ResultsView: View {
     @Environment(\.dismiss) private var dismiss
     @ObservedObject private var viewModel: AjustesViewModel
-    @State private var isSummaryPresented = false
     @State private var isHistoryAlertPresented = false
 
     public init(viewModel: AjustesViewModel) {
@@ -43,13 +43,14 @@ public struct ResultsView: View {
                             dismiss()
                         }
 
-                        actionButton(
-                            title: ResultsStrings.Results.summary,
-                            symbol: "doc.text",
-                            isPrimary: false
-                        ) {
-                            isSummaryPresented = true
+                        NavigationLink(destination: ResumenView()) {
+                            actionButtonLabel(
+                                title: ResultsStrings.Results.summary,
+                                symbol: "doc.text",
+                                isPrimary: false
+                            )
                         }
+                        .buttonStyle(.plain)
 
                         actionButton(
                             title: ResultsStrings.Results.history,
@@ -64,11 +65,6 @@ public struct ResultsView: View {
                     .padding(.bottom, 24)
                 }
                 .background(ResultsPalette.canvas.ignoresSafeArea())
-                .sheet(isPresented: $isSummaryPresented) {
-                    if let exam = viewModel.exam, let result = viewModel.examResult {
-                        summarySheet(exam: exam, result: result)
-                    }
-                }
                 .alert(
                     ResultsStrings.Results.History.unavailableTitle,
                     isPresented: $isHistoryAlertPresented
@@ -181,96 +177,31 @@ public struct ResultsView: View {
         action: @escaping () -> Void
     ) -> some View {
         Button(action: action) {
-            HStack(spacing: 9) {
-                if let symbol {
-                    Image(systemName: symbol)
-                        .font(.system(size: 15, weight: .semibold))
-                }
-                Text(title)
-                    .font(.system(size: 14, weight: .bold, design: .serif))
-            }
-            .foregroundStyle(isPrimary ? .white : ResultsPalette.blue)
-            .frame(maxWidth: .infinity)
-            .frame(height: 48)
-            .background(
-                isPrimary ? ResultsPalette.blue : ResultsPalette.secondaryButton,
-                in: RoundedRectangle(cornerRadius: 12)
-            )
+            actionButtonLabel(title: title, symbol: symbol, isPrimary: isPrimary)
         }
         .buttonStyle(.plain)
     }
 
-    private func summarySheet(exam: Exam, result: ExamResult) -> some View {
-        NavigationView {
-            ScrollView {
-                VStack(spacing: 12) {
-                    ForEach(Array(exam.questions.enumerated()), id: \.element.id) { item in
-                        if let questionResult = result.results.first(
-                            where: { $0.questionID == item.element.id }
-                        ) {
-                            questionReview(
-                                item.element,
-                                number: item.offset + 1,
-                                result: questionResult
-                            )
-                        }
-                    }
-                }
-                .padding(16)
-            }
-            .background(ResultsPalette.canvas.ignoresSafeArea())
-            .navigationTitle(ResultsStrings.Results.Summary.title)
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .confirmationAction) {
-                    Button(ResultsStrings.Results.Summary.close) {
-                        isSummaryPresented = false
-                    }
-                }
-            }
-        }
-    }
-
-    private func questionReview(
-        _ question: Question,
-        number: Int,
-        result: QuestionResult
+    private func actionButtonLabel(
+        title: String,
+        symbol: String?,
+        isPrimary: Bool
     ) -> some View {
-        let selectedOption = question.options.first {
-            $0.id == result.selectedOptionID
-        }?.text ?? result.selectedOptionID
-        let correctOption = question.options.first {
-            $0.id == result.correctOptionID
-        }?.text ?? result.correctOptionID
-
-        return VStack(alignment: .leading, spacing: 8) {
-            Text(ResultsStrings.Results.Summary.question(number, question.statement))
-                .font(.system(size: 17, weight: .bold, design: .serif))
-                .foregroundStyle(ResultsPalette.primaryText)
-
-            Text(
-                result.isCorrect
-                    ? ResultsStrings.Results.Summary.correct
-                    : ResultsStrings.Results.Summary.incorrect
-            )
-            .font(.system(size: 14, weight: .semibold, design: .serif))
-            .foregroundStyle(result.isCorrect ? ResultsPalette.success : ResultsPalette.failure)
-
-            Text(ResultsStrings.Results.Summary.yourAnswer(selectedOption))
-                .font(.system(size: 14, design: .serif))
-                .foregroundStyle(ResultsPalette.primaryText)
-
-            Text(ResultsStrings.Results.Summary.correctAnswer(correctOption))
-                .font(.system(size: 14, design: .serif))
-                .foregroundStyle(ResultsPalette.primaryText)
-
-            Text(ResultsStrings.Results.Summary.explanation(result.explanation))
-                .font(.system(size: 14, design: .serif))
-                .foregroundStyle(ResultsPalette.secondaryText)
+        HStack(spacing: 9) {
+            if let symbol {
+                Image(systemName: symbol)
+                    .font(.system(size: 15, weight: .semibold))
+            }
+            Text(title)
+                .font(.system(size: 14, weight: .bold, design: .serif))
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(16)
-        .background(.white, in: RoundedRectangle(cornerRadius: 14))
+        .foregroundStyle(isPrimary ? .white : ResultsPalette.blue)
+        .frame(maxWidth: .infinity)
+        .frame(height: 48)
+        .background(
+            isPrimary ? ResultsPalette.blue : ResultsPalette.secondaryButton,
+            in: RoundedRectangle(cornerRadius: 12)
+        )
     }
 
     private func levelTitle(for score: Double) -> String {

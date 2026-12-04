@@ -11,6 +11,7 @@
 		03C18D5C398674DA433D906D /* TuistBundle+Home.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D37BA8F28C03CF64E65CA41 /* TuistBundle+Home.swift */; };
 		05E4C0EDFAD513A95D831156 /* AnswerRequestDTO.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B46B571828F06287CC5F408 /* AnswerRequestDTO.swift */; };
 		073C0653EFD76FB7C5428C15 /* ExamStatusDTO.swift in Sources */ = {isa = PBXBuildFile; fileRef = EBF3602607DC645932D7B95F /* ExamStatusDTO.swift */; };
+		074C364496AD76FD46AA9628 /* Resumen.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C043C6D0A8647A04A65AFE72 /* Resumen.framework */; };
 		0AB963639E1B2FB6C9896861 /* ResultsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9761F7D659F14D651A0C3461 /* ResultsView.swift */; };
 		18C99EC5B8B2F262BEA81B91 /* TuistBundle+Results.swift in Sources */ = {isa = PBXBuildFile; fileRef = 418C50FB4DCF4576486F7378 /* TuistBundle+Results.swift */; };
 		21957FCDC55138A2560F95F6 /* InterviewTrainerIcon.swift in Sources */ = {isa = PBXBuildFile; fileRef = E0DA6D96CD00E1B588B938B5 /* InterviewTrainerIcon.swift */; };
@@ -28,15 +29,21 @@
 		38DA63E05648362060EAF189 /* Ajustes.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 7B2C382E618DB570EF779CF5 /* Ajustes.framework */; };
 		4203A0FBD25EFD4730F26799 /* Question.swift in Sources */ = {isa = PBXBuildFile; fileRef = E2578D09CF486C7221937772 /* Question.swift */; };
 		42DD482BA5EB8CDABA59D0EF /* AjustesViewModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91AFAB7DF29A916AF147C185 /* AjustesViewModelTests.swift */; };
+		4E522239D3287E5E7A20D27C /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = 3D026599E8BFF2CBEA1FE1BA /* Localizable.strings */; };
 		51953C2CA720A406E4345651 /* AnswerOptionResponseDTO.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9CBE576F5523ED27D5009752 /* AnswerOptionResponseDTO.swift */; };
+		55630E062EB26161339A334B /* TuistBundle+Resumen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A0FA71DD446E7F6584BD6CC /* TuistBundle+Resumen.swift */; };
 		5652C15E040895DE5339CF6C /* ExamCreateResponseDTO.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7399747D3EE1A0509EE0B54 /* ExamCreateResponseDTO.swift */; };
 		5A68ADD23002461E3F838552 /* Exam.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5D4BDBF0C971115D7C0B38F /* Exam.swift */; };
 		65194E189A42A7FFBD214574 /* InterviewTrainerApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8703DAC11335973F973780AD /* InterviewTrainerApp.swift */; };
 		679973D2DB789B0F36EBCD06 /* Configuration.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 7BEF3715EE1DF03E6F05A816 /* Configuration.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		69E8914829992082C42AA0F6 /* ResumenView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3E225BA2FE9D84F586134B93 /* ResumenView.swift */; };
 		6DD75D01F643BBA2C24B35C4 /* ExamAPIServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF866639079E4C8F005BCC7B /* ExamAPIServiceTests.swift */; };
 		74446DE72C76D2EF1F2660C7 /* TuistBundle+Ajustes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 652EEE7C592936816F4B6235 /* TuistBundle+Ajustes.swift */; };
+		772F833A1A7C31C2E5FF851F /* TuistStrings+Resumen.swift in Sources */ = {isa = PBXBuildFile; fileRef = E08CEB83914BB933D7E90300 /* TuistStrings+Resumen.swift */; };
 		7B28E905C2FFA09F1C48B3B6 /* ExamView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F1C95916A469649C4CCFC95 /* ExamView.swift */; };
+		812309529AB03B2456665DED /* Resumen.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = C043C6D0A8647A04A65AFE72 /* Resumen.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		87397AC7ECE4F381395B73DE /* AnswerOption.swift in Sources */ = {isa = PBXBuildFile; fileRef = 292DAF5AB052497CB07766B3 /* AnswerOption.swift */; };
+		876F30D2DBB8E7A466921607 /* Resumen.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C043C6D0A8647A04A65AFE72 /* Resumen.framework */; };
 		8970D765E0263D8DA7C674C2 /* HealthResponseDTO.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2B9081BB0A83C4DA7D29832D /* HealthResponseDTO.swift */; };
 		8C6D41E0097E822FE4B20F48 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = 8E5860D84E469FFD966B5AE8 /* Localizable.strings */; };
 		8D9167B920D8D3E492D47A25 /* ExamRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = EF9FF0EF93F1EF845F8DEA00 /* ExamRepository.swift */; };
@@ -106,6 +113,13 @@
 			remoteGlobalIDString = 44B0B11D74766A18FA57F950;
 			remoteInfo = InterviewTrainer;
 		};
+		5A2144709F177443BCEB393B /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 26D38F73718B30850C25E424 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 2FF33E9A8AB0023E99F0A53B;
+			remoteInfo = Resumen;
+		};
 		697DC78F2941A6BCFCF79ACC /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 26D38F73718B30850C25E424 /* Project object */;
@@ -155,6 +169,13 @@
 			remoteGlobalIDString = 794BFF6BF03FE9D9146653F5;
 			remoteInfo = Ajustes;
 		};
+		C5F0166B5C6B407F25858DB4 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 26D38F73718B30850C25E424 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 2FF33E9A8AB0023E99F0A53B;
+			remoteInfo = Resumen;
+		};
 		D92291B5F0D46EF5A2866C73 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 26D38F73718B30850C25E424 /* Project object */;
@@ -186,6 +207,7 @@
 				F0317A010E0BEB161F15D19E /* Exam.framework in Embed Frameworks */,
 				33C849A41AD51C4303AB3DE2 /* Home.framework in Embed Frameworks */,
 				D9FA7828D6D4B352175452AA /* Results.framework in Embed Frameworks */,
+				812309529AB03B2456665DED /* Resumen.framework in Embed Frameworks */,
 			);
 			name = "Embed Frameworks";
 			runOnlyForDeploymentPostprocessing = 0;
@@ -201,6 +223,16 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		2CAEEBC0C7D613B33C805291 /* Embed Frameworks */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 10;
+			files = (
+			);
+			name = "Embed Frameworks";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		2DA0EA4F27E937EC4D5FC489 /* Embed Frameworks */ = {
 			isa = PBXCopyFilesBuildPhase;
 			buildActionMask = 2147483647;
 			dstPath = "";
@@ -281,6 +313,7 @@
 		3025956D911848583CD9099D /* ExamLanguage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExamLanguage.swift; sourceTree = "<group>"; };
 		324D897893CDF0AC3A843725 /* MockURLProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MockURLProtocol.swift; sourceTree = "<group>"; };
 		32BFFE1634B81BDCDC16DC90 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
+		3E225BA2FE9D84F586134B93 /* ResumenView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResumenView.swift; sourceTree = "<group>"; };
 		418C50FB4DCF4576486F7378 /* TuistBundle+Results.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "TuistBundle+Results.swift"; sourceTree = "<group>"; };
 		43F81A5BD92D212ADA62E836 /* es */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = es; path = es.lproj/Localizable.strings; sourceTree = "<group>"; };
 		469D667F16E863C9EF21D573 /* ExamReadResponseDTO.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExamReadResponseDTO.swift; sourceTree = "<group>"; };
@@ -308,9 +341,12 @@
 		96A725285DD51C4AC8D872CA /* TuistStrings+Home.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "TuistStrings+Home.swift"; sourceTree = "<group>"; };
 		97098059DA839EAE88AB19DF /* SubmitAnswerResponseDTO.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SubmitAnswerResponseDTO.swift; sourceTree = "<group>"; };
 		9761F7D659F14D651A0C3461 /* ResultsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResultsView.swift; sourceTree = "<group>"; };
+		9A0FA71DD446E7F6584BD6CC /* TuistBundle+Resumen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "TuistBundle+Resumen.swift"; sourceTree = "<group>"; };
 		9B75131AC8693FFE732655E0 /* InterviewTrainer.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = InterviewTrainer.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		9CBE576F5523ED27D5009752 /* AnswerOptionResponseDTO.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnswerOptionResponseDTO.swift; sourceTree = "<group>"; };
+		A09A23854FEF1BD86BE2F199 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Localizable.strings; sourceTree = "<group>"; };
 		A40F1755D17A82C0CF700057 /* Home-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = "Home-Info.plist"; sourceTree = "<group>"; };
+		A8B37D4B7BFFF03EBC1C7FF6 /* es */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = es; path = es.lproj/Localizable.strings; sourceTree = "<group>"; };
 		ACCFAEDC346AC155909D30B0 /* AjustesTests-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = "AjustesTests-Info.plist"; sourceTree = "<group>"; };
 		ADC55662EAFB9762686DCB67 /* HomeTests-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = "HomeTests-Info.plist"; sourceTree = "<group>"; };
 		AF866639079E4C8F005BCC7B /* ExamAPIServiceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExamAPIServiceTests.swift; sourceTree = "<group>"; };
@@ -318,8 +354,11 @@
 		B3DF2DDE7085B88360997F69 /* AjustesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AjustesView.swift; sourceTree = "<group>"; };
 		B56D44EE265B36099A750319 /* InterviewTrainerTests-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = "InterviewTrainerTests-Info.plist"; sourceTree = "<group>"; };
 		BB52BF32707FEF2067442ACB /* InterviewTrainerTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = InterviewTrainerTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		BDE1B9778F97F2CD9D7A7003 /* Resumen-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = "Resumen-Info.plist"; sourceTree = "<group>"; };
+		C043C6D0A8647A04A65AFE72 /* Resumen.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Resumen.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		C7399747D3EE1A0509EE0B54 /* ExamCreateResponseDTO.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExamCreateResponseDTO.swift; sourceTree = "<group>"; };
 		D20993F1F7E0D024792BF5FE /* ExamSummaryResponseDTO.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExamSummaryResponseDTO.swift; sourceTree = "<group>"; };
+		E08CEB83914BB933D7E90300 /* TuistStrings+Resumen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "TuistStrings+Resumen.swift"; sourceTree = "<group>"; };
 		E0DA6D96CD00E1B588B938B5 /* InterviewTrainerIcon.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InterviewTrainerIcon.swift; sourceTree = "<group>"; };
 		E2578D09CF486C7221937772 /* Question.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Question.swift; sourceTree = "<group>"; };
 		E3B719EAE9E51EF02F4FF3C5 /* DefaultExamRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DefaultExamRepository.swift; sourceTree = "<group>"; };
@@ -354,6 +393,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				90656832ADD4451945F0288D /* Ajustes.framework in Frameworks */,
+				876F30D2DBB8E7A466921607 /* Resumen.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -387,6 +427,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		DD65148C215681BFEDD59A17 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		E862356489A3FD6017CE014E /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
@@ -411,6 +458,7 @@
 				297A24CD9DB831259381D5A3 /* Exam.framework in Frameworks */,
 				CDE7B6301B027E7B11123403 /* Home.framework in Frameworks */,
 				0198A63E6FE365DA44EC59A5 /* Results.framework in Frameworks */,
+				074C364496AD76FD46AA9628 /* Resumen.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -470,6 +518,14 @@
 			path = Configuration;
 			sourceTree = "<group>";
 		};
+		411EAF59FA7839A5841B216A /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				3D026599E8BFF2CBEA1FE1BA /* Localizable.strings */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
 		418B713E666177114D03753B /* Domain */ = {
 			isa = PBXGroup;
 			children = (
@@ -505,6 +561,14 @@
 			path = Sources;
 			sourceTree = "<group>";
 		};
+		581DF9EB094A03AD09F151A4 /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				95A9123FA27C73E7CBCAC18F /* Presentation */,
+			);
+			path = Sources;
+			sourceTree = "<group>";
+		};
 		586714576FB299474FC0205D /* Sources */ = {
 			isa = PBXGroup;
 			children = (
@@ -512,10 +576,12 @@
 				21E9814DAE28294F64352075 /* TuistBundle+Exam.swift */,
 				4D37BA8F28C03CF64E65CA41 /* TuistBundle+Home.swift */,
 				418C50FB4DCF4576486F7378 /* TuistBundle+Results.swift */,
+				9A0FA71DD446E7F6584BD6CC /* TuistBundle+Resumen.swift */,
 				70485B121AF61988653FA3C7 /* TuistStrings+Ajustes.swift */,
 				F351373359B3326A6AC242FA /* TuistStrings+Exam.swift */,
 				96A725285DD51C4AC8D872CA /* TuistStrings+Home.swift */,
 				71136E2DA99AD712F1D4767D /* TuistStrings+Results.swift */,
+				E08CEB83914BB933D7E90300 /* TuistStrings+Resumen.swift */,
 			);
 			path = Sources;
 			sourceTree = "<group>";
@@ -611,6 +677,14 @@
 			path = Views;
 			sourceTree = "<group>";
 		};
+		95A9123FA27C73E7CBCAC18F /* Presentation */ = {
+			isa = PBXGroup;
+			children = (
+				3E225BA2FE9D84F586134B93 /* ResumenView.swift */,
+			);
+			path = Presentation;
+			sourceTree = "<group>";
+		};
 		97C92201ABE3D7C488F392D8 /* Data */ = {
 			isa = PBXGroup;
 			children = (
@@ -683,6 +757,7 @@
 				9B75131AC8693FFE732655E0 /* InterviewTrainer.app */,
 				BB52BF32707FEF2067442ACB /* InterviewTrainerTests.xctest */,
 				264094E9495E85BE144E6B2D /* Results.framework */,
+				C043C6D0A8647A04A65AFE72 /* Resumen.framework */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -759,6 +834,7 @@
 				B085D1C77B71373E94A903E5 /* InterviewTrainerTests */,
 				0953E25D0EA44BBE9F00D53F /* Practice */,
 				AA1BDA5D771534313EDFD74B /* Results */,
+				E0A2C68CB6F3F1B24D235733 /* Resumen */,
 			);
 			name = Project;
 			sourceTree = "<group>";
@@ -775,6 +851,7 @@
 				52C1502B85356069061A9621 /* InterviewTrainer-Info.plist */,
 				B56D44EE265B36099A750319 /* InterviewTrainerTests-Info.plist */,
 				91F78D24309197BC1F4F0C71 /* Results-Info.plist */,
+				BDE1B9778F97F2CD9D7A7003 /* Resumen-Info.plist */,
 			);
 			path = InfoPlists;
 			sourceTree = "<group>";
@@ -798,6 +875,15 @@
 				28038A26EA62BFF31BCB9AFF /* App */,
 			);
 			path = Sources;
+			sourceTree = "<group>";
+		};
+		E0A2C68CB6F3F1B24D235733 /* Resumen */ = {
+			isa = PBXGroup;
+			children = (
+				411EAF59FA7839A5841B216A /* Resources */,
+				581DF9EB094A03AD09F151A4 /* Sources */,
+			);
+			path = Resumen;
 			sourceTree = "<group>";
 		};
 		EC6794FB56F165E8A6D14718 /* DTOs */ = {
@@ -840,6 +926,26 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		2FF33E9A8AB0023E99F0A53B /* Resumen */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C9BD55FB96528B526073FE3F /* Build configuration list for PBXNativeTarget "Resumen" */;
+			buildPhases = (
+				53CEE823648BCE5839A3A26C /* Sources */,
+				60CE7A29F2800185B01F949E /* Resources */,
+				DD65148C215681BFEDD59A17 /* Frameworks */,
+				2DA0EA4F27E937EC4D5FC489 /* Embed Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Resumen;
+			packageProductDependencies = (
+			);
+			productName = Resumen;
+			productReference = C043C6D0A8647A04A65AFE72 /* Resumen.framework */;
+			productType = "com.apple.product-type.framework";
+		};
 		44B0B11D74766A18FA57F950 /* InterviewTrainer */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 3D31580ABEE912BF751D5879 /* Build configuration list for PBXNativeTarget "InterviewTrainer" */;
@@ -857,6 +963,7 @@
 				DB212E6D8C62E31CBDD7FC0D /* PBXTargetDependency */,
 				C56136312A51849DF102000D /* PBXTargetDependency */,
 				AF770999B379A0956894C7EB /* PBXTargetDependency */,
+				ECC73D529166C321F4481610 /* PBXTargetDependency */,
 			);
 			name = InterviewTrainer;
 			packageProductDependencies = (
@@ -940,6 +1047,7 @@
 			);
 			dependencies = (
 				3D7A1C783C066C3D50CE3F27 /* PBXTargetDependency */,
+				1E9EF60C37237AD770F6BAA1 /* PBXTargetDependency */,
 			);
 			name = Results;
 			packageProductDependencies = (
@@ -1069,6 +1177,7 @@
 				44B0B11D74766A18FA57F950 /* InterviewTrainer */,
 				7C4082E687BF234823C3CC4B /* InterviewTrainerTests */,
 				82C035DF6C847941DBB9E7B8 /* Results */,
+				2FF33E9A8AB0023E99F0A53B /* Resumen */,
 			);
 		};
 /* End PBXProject section */
@@ -1109,6 +1218,14 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		60CE7A29F2800185B01F949E /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4E522239D3287E5E7A20D27C /* Localizable.strings in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1188,6 +1305,16 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		53CEE823648BCE5839A3A26C /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				55630E062EB26161339A334B /* TuistBundle+Resumen.swift in Sources */,
+				772F833A1A7C31C2E5FF851F /* TuistStrings+Resumen.swift in Sources */,
+				69E8914829992082C42AA0F6 /* ResumenView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		A00BC44D059CA8A49AC1663E /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -1258,6 +1385,12 @@
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
+		1E9EF60C37237AD770F6BAA1 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = Resumen;
+			target = 2FF33E9A8AB0023E99F0A53B /* Resumen */;
+			targetProxy = 5A2144709F177443BCEB393B /* PBXContainerItemProxy */;
+		};
 		255BE6CDC5BA9B37EAD831DA /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			name = InterviewTrainer;
@@ -1318,6 +1451,12 @@
 			target = B3297373D16E7B748A23B90F /* Exam */;
 			targetProxy = D92291B5F0D46EF5A2866C73 /* PBXContainerItemProxy */;
 		};
+		ECC73D529166C321F4481610 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = Resumen;
+			target = 2FF33E9A8AB0023E99F0A53B /* Resumen */;
+			targetProxy = C5F0166B5C6B407F25858DB4 /* PBXContainerItemProxy */;
+		};
 		ED050C3DC3E0FFC83B5A0EE0 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			name = Ajustes;
@@ -1338,6 +1477,15 @@
 			children = (
 				19806D68A9043534E119498B /* en */,
 				F7DD7C6ED8139EFB16E0CECD /* es */,
+			);
+			name = Localizable.strings;
+			sourceTree = "<group>";
+		};
+		3D026599E8BFF2CBEA1FE1BA /* Localizable.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				A09A23854FEF1BD86BE2F199 /* en */,
+				A8B37D4B7BFFF03EBC1C7FF6 /* es */,
 			);
 			name = Localizable.strings;
 			sourceTree = "<group>";
@@ -1707,6 +1855,47 @@
 			};
 			name = Debug;
 		};
+		95170F8C9FDF517FE72D5D0E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_IDENTITY = "";
+				CURRENT_PROJECT_VERSION = 1;
+				DEFINES_MODULE = YES;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				INFOPLIST_FILE = "Derived/InfoPlists/Resumen-Info.plist";
+				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-L$(DT_TOOLCHAIN_DIR)/usr/lib/swift/$(PLATFORM_NAME)",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.ronaldoswift.interviewtrainer.resumen;
+				PRODUCT_NAME = Resumen;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = YES;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = (
+					"$(inherited)",
+					DEBUG,
+				);
+				SWIFT_COMPILATION_MODE = singlefile;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VERSIONING_SYSTEM = "apple-generic";
+				VERSION_INFO_PREFIX = "";
+			};
+			name = Debug;
+		};
 		A92D8CFFEA41BCAC0D0A864F /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -2046,6 +2235,43 @@
 			};
 			name = Debug;
 		};
+		E9AB3D1AF939530796E39D15 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_IDENTITY = "";
+				CURRENT_PROJECT_VERSION = 1;
+				DEFINES_MODULE = YES;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				INFOPLIST_FILE = "Derived/InfoPlists/Resumen-Info.plist";
+				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-L$(DT_TOOLCHAIN_DIR)/usr/lib/swift/$(PLATFORM_NAME)",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.ronaldoswift.interviewtrainer.resumen;
+				PRODUCT_NAME = Resumen;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = YES;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VERSIONING_SYSTEM = "apple-generic";
+				VERSION_INFO_PREFIX = "";
+			};
+			name = Release;
+		};
 		F2816C392ACBDCD29F5A0EBF /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -2186,6 +2412,15 @@
 			buildConfigurations = (
 				0D74161900B57200C69EDBBA /* Debug */,
 				D6FBA69B297EA8EA4F45E846 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		C9BD55FB96528B526073FE3F /* Build configuration list for PBXNativeTarget "Resumen" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				95170F8C9FDF517FE72D5D0E /* Debug */,
+				E9AB3D1AF939530796E39D15 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

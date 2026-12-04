@@ -26,6 +26,7 @@ let project = Project(
                 .target(name: "Configuration"),
                 .target(name: "Exam"),
                 .target(name: "Results"),
+                .target(name: "Resumen"),
             ]
         ),
         .target(
@@ -105,7 +106,18 @@ let project = Project(
             resources: ["Results/Resources/**"],
             dependencies: [
                 .target(name: "Ajustes"),
+                .target(name: "Resumen"),
             ]
+        ),
+        .target(
+            name: "Resumen",
+            destinations: .iOS,
+            product: .framework,
+            bundleId: "com.ronaldoswift.interviewtrainer.resumen",
+            deploymentTargets: .iOS("15.0"),
+            sources: ["Resumen/Sources/**/*.swift"],
+            resources: ["Resumen/Resources/**"],
+            dependencies: []
         ),
         .target(
             name: "InterviewTrainerTests",

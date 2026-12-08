@@ -37,8 +37,8 @@ let project = Project(
             product: .framework,
             bundleId: "com.ronaldoswift.interviewtrainer.home",
             deploymentTargets: .iOS("15.0"),
-            sources: ["Home/Sources/**/*.swift"],
-            resources: ["Home/Resources/**"],
+            sources: ["Features/Home/Sources/**/*.swift"],
+            resources: ["Features/Home/Resources/**"],
             dependencies: []
         ),
         .target(
@@ -47,7 +47,7 @@ let project = Project(
             product: .unitTests,
             bundleId: "com.ronaldoswift.interviewtrainer.hometests",
             deploymentTargets: .iOS("15.0"),
-            sources: ["Home/Tests/**"],
+            sources: ["Features/Home/Tests/**"],
             dependencies: [
                 .target(name: "Home"),
             ]
@@ -58,8 +58,8 @@ let project = Project(
             product: .framework,
             bundleId: "com.ronaldoswift.interviewtrainer.ajustes",
             deploymentTargets: .iOS("15.0"),
-            sources: ["Practice/Sources/**/*.swift"],
-            resources: ["Practice/Resources/**"],
+            sources: ["Features/Ajustes/Sources/**/*.swift"],
+            resources: ["Features/Ajustes/Resources/**"],
             dependencies: []
         ),
         .target(
@@ -68,7 +68,7 @@ let project = Project(
             product: .unitTests,
             bundleId: "com.ronaldoswift.interviewtrainer.ajustestests",
             deploymentTargets: .iOS("15.0"),
-            sources: ["Practice/Tests/**"],
+            sources: ["Features/Ajustes/Tests/**"],
             dependencies: [
                 .target(name: "Ajustes"),
             ]
@@ -79,11 +79,22 @@ let project = Project(
             product: .framework,
             bundleId: "com.ronaldoswift.interviewtrainer.configuration",
             deploymentTargets: .iOS("15.0"),
-            sources: ["Configuration/Sources/**/*.swift"],
-            resources: ["Configuration/Resources/**"],
+            sources: ["Features/Configuration/Sources/**/*.swift"],
+            resources: ["Features/Configuration/Resources/**"],
             dependencies: [
                 .target(name: "Ajustes"),
                 .target(name: "Home"),
+            ]
+        ),
+        .target(
+            name: "ConfigurationTests",
+            destinations: .iOS,
+            product: .unitTests,
+            bundleId: "com.ronaldoswift.interviewtrainer.configurationtests",
+            deploymentTargets: .iOS("15.0"),
+            sources: ["Features/Configuration/Tests/**"],
+            dependencies: [
+                .target(name: "Configuration"),
             ]
         ),
         .target(
@@ -92,10 +103,21 @@ let project = Project(
             product: .framework,
             bundleId: "com.ronaldoswift.interviewtrainer.exam",
             deploymentTargets: .iOS("15.0"),
-            sources: ["Exam/Sources/**/*.swift"],
-            resources: ["Exam/Resources/**"],
+            sources: ["Features/Exam/Sources/**/*.swift"],
+            resources: ["Features/Exam/Resources/**"],
             dependencies: [
                 .target(name: "Ajustes"),
+            ]
+        ),
+        .target(
+            name: "ExamTests",
+            destinations: .iOS,
+            product: .unitTests,
+            bundleId: "com.ronaldoswift.interviewtrainer.examtests",
+            deploymentTargets: .iOS("15.0"),
+            sources: ["Features/Exam/Tests/**"],
+            dependencies: [
+                .target(name: "Exam"),
             ]
         ),
         .target(
@@ -104,12 +126,23 @@ let project = Project(
             product: .framework,
             bundleId: "com.ronaldoswift.interviewtrainer.results",
             deploymentTargets: .iOS("15.0"),
-            sources: ["Results/Sources/**/*.swift"],
-            resources: ["Results/Resources/**"],
+            sources: ["Features/Results/Sources/**/*.swift"],
+            resources: ["Features/Results/Resources/**"],
             dependencies: [
                 .target(name: "Ajustes"),
                 .target(name: "Resumen"),
                 .target(name: "Historial"),
+            ]
+        ),
+        .target(
+            name: "ResultsTests",
+            destinations: .iOS,
+            product: .unitTests,
+            bundleId: "com.ronaldoswift.interviewtrainer.resultstests",
+            deploymentTargets: .iOS("15.0"),
+            sources: ["Features/Results/Tests/**"],
+            dependencies: [
+                .target(name: "Results"),
             ]
         ),
         .target(
@@ -118,8 +151,8 @@ let project = Project(
             product: .framework,
             bundleId: "com.ronaldoswift.interviewtrainer.resumen",
             deploymentTargets: .iOS("15.0"),
-            sources: ["Resumen/Sources/**/*.swift"],
-            resources: ["Resumen/Resources/**"],
+            sources: ["Features/Resumen/Sources/**/*.swift"],
+            resources: ["Features/Resumen/Resources/**"],
             dependencies: [
                 .target(name: "RevisionRespuestas"),
             ]
@@ -130,8 +163,8 @@ let project = Project(
             product: .framework,
             bundleId: "com.ronaldoswift.interviewtrainer.historial",
             deploymentTargets: .iOS("15.0"),
-            sources: ["Historial/Sources/**/*.swift"],
-            resources: ["Historial/Resources/**"],
+            sources: ["Features/Historial/Sources/**/*.swift"],
+            resources: ["Features/Historial/Resources/**"],
             dependencies: [
                 .target(name: "Resumen"),
             ]
@@ -142,8 +175,8 @@ let project = Project(
             product: .framework,
             bundleId: "com.ronaldoswift.interviewtrainer.revisionrespuestas",
             deploymentTargets: .iOS("15.0"),
-            sources: ["RevisionRespuestas/Sources/**/*.swift"],
-            resources: ["RevisionRespuestas/Resources/**"],
+            sources: ["Features/RevisionRespuestas/Sources/**/*.swift"],
+            resources: ["Features/RevisionRespuestas/Resources/**"],
             dependencies: []
         ),
         .target(

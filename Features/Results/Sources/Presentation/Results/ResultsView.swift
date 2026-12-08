@@ -1,0 +1,213 @@
+import Ajustes
+import Historial
+import Resumen
+import SwiftUI
+
+public struct ResultsView: View {
+    @Environment(\.dismiss) private var dismiss
+    @StateObject private var viewModel: ResultsViewModel
+
+    public init(result: ExamResult?) {
+        _viewModel = StateObject(wrappedValue: ResultsViewModel(result: result))
+    }
+
+    public var body: some View {
+        Group {
+            if viewModel.result != nil {
+                ScrollView(showsIndicators: false) {
+                    VStack(spacing: 16) {
+                        scoreCard()
+
+                        HStack(spacing: 16) {
+                            metricCard(
+                                count: viewModel.correctAnswers,
+                                title: ResultsStrings.Results.correctAnswers,
+                                symbol: "checkmark",
+                                iconColor: ResultsPalette.success,
+                                iconBackground: ResultsPalette.successBackground
+                            )
+                            metricCard(
+                                count: viewModel.incorrectAnswers,
+                                title: ResultsStrings.Results.incorrectAnswers,
+                                symbol: "xmark",
+                                iconColor: ResultsPalette.failure,
+                                iconBackground: ResultsPalette.failureBackground
+                            )
+                        }
+
+                        actionButton(
+                            title: ResultsStrings.Results.home,
+                            symbol: nil,
+                            isPrimary: true
+                        ) {
+                            dismiss()
+                        }
+
+                        NavigationLink(destination: ResumenView()) {
+                            actionButtonLabel(
+                                title: ResultsStrings.Results.summary,
+                                symbol: "doc.text",
+                                isPrimary: false
+                            )
+                        }
+                        .buttonStyle(.plain)
+
+                        NavigationLink(destination: HistorialView()) {
+                            actionButtonLabel(
+                                title: ResultsStrings.Results.history,
+                                symbol: "clock.arrow.circlepath",
+                                isPrimary: false
+                            )
+                        }
+                        .buttonStyle(.plain)
+                    }
+                    .padding(.horizontal, 16)
+                    .padding(.top, 16)
+                    .padding(.bottom, 24)
+                }
+                .background(ResultsPalette.canvas.ignoresSafeArea())
+            } else {
+                Text(ResultsStrings.Results.missing)
+                    .font(.system(size: 16, design: .serif))
+                    .foregroundStyle(ResultsPalette.primaryText)
+                    .padding()
+            }
+        }
+    }
+
+    private func scoreCard() -> some View {
+        VStack(spacing: 14) {
+            scoreRing()
+
+            Text(viewModel.levelTitle)
+                .font(.system(size: 13, weight: .medium, design: .serif))
+                .foregroundStyle(ResultsPalette.levelText)
+                .padding(.horizontal, 18)
+                .padding(.vertical, 5)
+                .background(ResultsPalette.levelBackground, in: Capsule())
+
+            HStack(alignment: .firstTextBaseline, spacing: 7) {
+                Text("\(viewModel.roundedScore)")
+                    .font(.system(size: 31, weight: .bold, design: .serif))
+                    .foregroundStyle(ResultsPalette.primaryText)
+                Text(ResultsStrings.Results.scoreOutOfLabel)
+                    .font(.system(size: 16, weight: .semibold, design: .serif))
+                    .foregroundStyle(ResultsPalette.primaryText)
+            }
+
+            Text(viewModel.encouragement)
+                .font(.system(size: 14, design: .serif))
+                .foregroundStyle(ResultsPalette.primaryText)
+                .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .frame(maxWidth: .infinity)
+        .padding(.horizontal, 24)
+        .padding(.vertical, 20)
+        .background(.white, in: RoundedRectangle(cornerRadius: 16))
+    }
+
+    private func scoreRing() -> some View {
+        return ZStack {
+            Circle()
+                .stroke(ResultsPalette.ringTrack, lineWidth: 9)
+
+            Circle()
+                .trim(from: 0, to: viewModel.scoreProgress)
+                .stroke(
+                    ResultsPalette.blue,
+                    style: StrokeStyle(lineWidth: 9, lineCap: .round)
+                )
+                .rotationEffect(.degrees(-90))
+
+            VStack(spacing: 1) {
+                Text(viewModel.scorePercentage)
+                    .font(.system(size: 24, weight: .bold, design: .serif))
+                    .foregroundStyle(ResultsPalette.blue)
+                Text(ResultsStrings.Results.performance)
+                    .font(.system(size: 10, weight: .medium, design: .serif))
+                    .foregroundStyle(ResultsPalette.primaryText)
+            }
+        }
+        .frame(width: 122, height: 122)
+        .accessibilityElement(children: .combine)
+    }
+
+    private func metricCard(
+        count: Int,
+        title: String,
+        symbol: String,
+        iconColor: Color,
+        iconBackground: Color
+    ) -> some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Image(systemName: symbol)
+                .font(.system(size: 16, weight: .bold))
+                .foregroundStyle(iconColor)
+                .frame(width: 40, height: 40)
+                .background(iconBackground, in: Circle())
+
+            Text("\(count)")
+                .font(.system(size: 24, weight: .bold, design: .serif))
+                .foregroundStyle(ResultsPalette.primaryText)
+
+            Text(title)
+                .font(.system(size: 13, design: .serif))
+                .foregroundStyle(ResultsPalette.primaryText)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .frame(maxWidth: .infinity, minHeight: 116, alignment: .leading)
+        .padding(16)
+        .background(.white, in: RoundedRectangle(cornerRadius: 16))
+    }
+
+    private func actionButton(
+        title: String,
+        symbol: String?,
+        isPrimary: Bool,
+        action: @escaping () -> Void
+    ) -> some View {
+        Button(action: action) {
+            actionButtonLabel(title: title, symbol: symbol, isPrimary: isPrimary)
+        }
+        .buttonStyle(.plain)
+    }
+
+    private func actionButtonLabel(
+        title: String,
+        symbol: String?,
+        isPrimary: Bool
+    ) -> some View {
+        HStack(spacing: 9) {
+            if let symbol {
+                Image(systemName: symbol)
+                    .font(.system(size: 15, weight: .semibold))
+            }
+            Text(title)
+                .font(.system(size: 14, weight: .bold, design: .serif))
+        }
+        .foregroundStyle(isPrimary ? .white : ResultsPalette.blue)
+        .frame(maxWidth: .infinity)
+        .frame(height: 48)
+        .background(
+            isPrimary ? ResultsPalette.blue : ResultsPalette.secondaryButton,
+            in: RoundedRectangle(cornerRadius: 12)
+        )
+    }
+
+}
+
+private enum ResultsPalette {
+    static let canvas = Color(red: 0.965, green: 0.973, blue: 0.992)
+    static let blue = Color(red: 0.02, green: 0.34, blue: 0.71)
+    static let ringTrack = Color(red: 0.85, green: 0.90, blue: 0.98)
+    static let primaryText = Color(red: 0.08, green: 0.14, blue: 0.22)
+    static let secondaryText = Color(red: 0.30, green: 0.34, blue: 0.41)
+    static let secondaryButton = Color(red: 0.93, green: 0.95, blue: 0.99)
+    static let levelBackground = Color(red: 0.70, green: 0.96, blue: 0.86)
+    static let levelText = Color(red: 0.08, green: 0.40, blue: 0.29)
+    static let successBackground = Color(red: 0.72, green: 0.96, blue: 0.87)
+    static let success = Color(red: 0.03, green: 0.42, blue: 0.31)
+    static let failureBackground = Color(red: 1.0, green: 0.90, blue: 0.90)
+    static let failure = Color(red: 0.76, green: 0.10, blue: 0.17)
+}

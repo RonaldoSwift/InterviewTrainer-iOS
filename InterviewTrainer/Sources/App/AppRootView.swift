@@ -17,9 +17,23 @@ struct AppRootView: View {
 
                 NavigationLink(
                     destination: AjustesView(
-                        settings: { AjustesSettingsView(viewModel: $0) },
-                        exam: { ExamView(viewModel: $0) },
-                        results: { ResultsView(viewModel: $0) }
+                        settings: { viewModel in
+                            ConfigurationSettingsView { topic, difficulty, language in
+                                await viewModel.generateExam(
+                                    topic: topic,
+                                    difficulty: difficulty,
+                                    language: language
+                                )
+                            }
+                        },
+                        exam: { viewModel in
+                            ExamView(exam: viewModel.exam) { answers in
+                                await viewModel.submitExam(answers: answers)
+                            }
+                        },
+                        results: { viewModel in
+                            ResultsView(result: viewModel.examResult)
+                        }
                     ),
                     isActive: $isAjustesPresented
                 ) {
